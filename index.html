@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            font-family: monospace;
+            background: url(https://img.magnific.com/free-vector/brown-wallpaper-with-retro-watch-design_1308-18196.jpg?semt=ais_hybrid&w=740&q=80);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100dvh;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="text-4xl font-bold mb-2 text-center mt-10">Stopwatch using JS</h1>
+    <section class="border border-gray-400 backdrop-blur-sm text-gray-700 text-center grid place-content-center w-[400px] max-w-[calc(100%-30px)] m-auto mt-10 py-10 rounded-md shadow-md">
+        
+
+        <div class="flex items-center justify-center mb-8">
+            <h1 id="hourTimer" class="text-5xl">00</h1> 
+            <p class="text-5xl">:</p> 
+            <h1 id="minTimer" class="text-5xl">00</h1> 
+            <p class="text-5xl">:</p> 
+            <h1 id="secTimer" class="text-5xl">00</h1> 
+        </div>
+
+        <div class="flex items-center justify-center gap-2">
+            <button onclick="start()" class="border-1 border-gray-600 rounded-sm px-4 py-1 text-sm font-semibold">Start</button>
+            <button id="pauseResumeBtn" onclick="pauseResume()" class="border-1 border-gray-600 rounded-sm px-4 py-1 text-sm font-semibold">Pause</button>
+            <button onclick="reset()" class="border-1 border-gray-600 rounded-sm px-4 py-1 text-sm font-semibold">Reset</button>
+        </div>
+    </section>
+
+    <script>
+
+        const hourTimer = document.getElementById("hourTimer");
+        const minTimer = document.getElementById("minTimer");
+        const secTimer = document.getElementById("secTimer");
+
+        let countSec = 0;
+        let countMin = 0;
+        let countHour = 0;
+        let interval = null;
+
+        function start() {
+            if (interval !== null) return
+            interval = setInterval(() => {
+                countSec++
+                secTimer.innerText = countSec < 10 ? `0${countSec}` : `${countSec}`;
+
+                if (countSec === 60) {
+                    countMin++
+                    countSec = 0;
+                    minTimer.innerText = countMin < 10 ? `0${countMin}` : `${countMin}`;
+                }
+
+                if (countMin === 60) {
+                    countHour++
+                    countMin = 0;
+                    hourTimer.innerText = countHour < 10 ? `0${countHour}` : `${countHour}`;
+                }
+
+                if(countHour === 60) {
+                    clearInterval(interval);
+                }
+            }, 1000)
+  
+        }
+
+
+        function pauseResume() {
+            const pauseResumeBtn = document.getElementById("pauseResumeBtn");
+            if (interval !== null) {
+                clearInterval(interval);
+                interval = null;
+                pauseResumeBtn.innerText = 'Resume';
+            } else {
+                start();
+                pauseResumeBtn.innerText = 'Pause';
+            }
+        }
+
+
+        function reset() {
+            clearInterval(interval);
+            countSec = 0;
+            countMin = 0;
+            countHour = 0;
+            interval = null;
+
+            secTimer.innerText = '00';            
+            minTimer.innerText = '00';            
+            hourTimer.innerText = '00';            
+
+        }
+
+    </script>
+
+    
+</body>
+</html>
